@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Адаптивный сайт демонстрирующий возможности HTML5, CSS3 и JavaScript">
+    <title>Адаптивный Веб-сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ЗАГОЛОВОК С НАВИГАЦИЕЙ -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="logo">TechHub</a>
+            
+            <!-- Бургер меню для мобильной версии -->
+            <button class="burger-menu" id="burgerBtn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- Навигация -->
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link" data-scroll>Главная</a></li>
+                    <li><a href="#services" class="nav__link" data-scroll>Услуги</a></li>
+                    <li><a href="#portfolio" class="nav__link" data-scroll>Портфолио</a></li>
+                    <li><a href="#benefits" class="nav__link" data-scroll>Преимущества</a></li>
+                    <li><a href="#contact" class="nav__link" data-scroll>Контакты</a></li>
+                </ul>
+            </nav>
+
+            <!-- Переключатель темы -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- СЕКЦИЯ: ГЕРОЙ -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero__content">
+                    <h1 class="hero__title">Добро пожаловать на TechHub</h1>
+                    <p class="hero__subtitle">Современные решения для вашего бизнеса</p>
+                    <button class="btn btn--primary" id="ctaBtn">Узнать больше</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ: УСЛУГИ -->
+        <section class="services" id="services">
+            <div class="container">
+                <h2 class="section__title">Наши Услуги</h2>
+                
+                <!-- Поиск и фильтрация -->
+                <div class="controls">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Поиск услуги..."
+                        aria-label="Поиск по услугам"
+                    >
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="web">Веб</button>
+                        <button class="filter-btn" data-filter="design">Дизайн</button>
+                        <button class="filter-btn" data-filter="mobile">Мобиль</button>
+                    </div>
+                </div>
+
+                <!-- Контейнер для карточек услуг -->
+                <div class="cards-container" id="servicesContainer"></div>
+
+                <!-- Сообщение об отсутствии результатов -->
+                <div id="noResults" class="no-results" style="display: none;">
+                    <p>Услуги не найдены. Попробуйте другой поиск или фильтр.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ: ПОРТФОЛИО -->
+        <section class="portfolio" id="portfolio">
+            <div class="container">
+                <h2 class="section__title">Наши Проекты</h2>
+                
+                <div class="portfolio__grid">
+                    <article class="portfolio__item">
+                        <div class="portfolio__image">
+                            <img src="https://via.placeholder.com/300x200/6366f1/ffffff?text=Проект+1" alt="Проект 1">
+                        </div>
+                        <div class="portfolio__content">
+                            <h3>Мобильное приложение</h3>
+                            <p>Разработка мобильного приложения для управления задачами.</p>
+                        </div>
+                    </article>
+
+                    <article class="portfolio__item">
+                        <div class="portfolio__image">
+                            <img src="https://via.placeholder.com/300x200/8b5cf6/ffffff?text=Проект+2" alt="Проект 2">
+                        </div>
+                        <div class="portfolio__content">
+                            <h3>Веб-приложение</h3>
+                            <p>Создание SPA приложения с использованием современных технологий.</p>
+                        </div>
+                    </article>
+
+                    <article class="portfolio__item">
+                        <div class="portfolio__image">
+                            <img src="https://via.placeholder.com/300x200/ec4899/ffffff?text=Проект+3" alt="Проект 3">
+                        </div>
+                        <div class="portfolio__content">
+                            <h3>Бизнес-сайт</h3>
+                            <p>Разработка корпоративного сайта с системой управления контентом.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ: ПРЕИМУЩЕСТВА -->
+        <section class="benefits" id="benefits">
+            <div class="container">
+                <h2 class="section__title">Почему мы?</h2>
+                
+                <div class="benefits__grid">
+                    <div class="benefit__card">
+                        <div class="benefit__icon">💡</div>
+                        <h3>Инновационность</h3>
+                        <p>Мы используем новейшие технологии для создания решений.</p>
+                    </div>
+
+                    <div class="benefit__card">
+                        <div class="benefit__icon">⚡</div>
+                        <h3>Скорость</h3>
+                        <p>Быстрые и эффективные способы разработки и внедрения.</p>
+                    </div>
+
+                    <div class="benefit__card">
+                        <div class="benefit__icon">🎯</div>
+                        <h3>Точность</h3>
+                        <p>Детальное внимание к каждому аспекту проекта.</p>
+                    </div>
+
+                    <div class="benefit__card">
+                        <div class="benefit__icon">🛡️</div>
+                        <h3>Надежность</h3>
+                        <p>100% гарантия качества и поддержка после запуска.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ: КОНТАКТЫ И ФОРМА -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section__title">Свяжитесь с нами</h2>
+                
+                <div class="contact__content">
+                    <div class="contact__info">
+                        <h3>Информация</h3>
+                        <p><strong>Email:</strong> info@techhub.com</p>
+                        <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+                        <p><strong>Адрес:</strong> Москва, ул. Примера, д. 1</p>
+                    </div>
+
+                    <!-- Форма обратной связи -->
+                    <form class="contact__form" id="contactForm">
+                        <div class="form__group">
+                            <label for="name">Имя:</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                required
+                                aria-required="true"
+                            >
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="email">E-mail:</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                required
+                                aria-required="true"
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="phone">Телефон:</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone"
+                            >
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="message">Сообщение:</label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                rows="5" 
+                                required
+                                aria-required="true"
+                            ></textarea>
+                            <span class="error-message" id="messageError"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>TechHub</h4>
+                    <p>Разработка инновационных решений для вашего бизнеса.</p>
+                </div>
+
+                <div class="footer__section">
+                    <h4>Ссылки</h4>
+                    <ul>
+                        <li><a href="#hero" data-scroll>Главная</a></li>
+                        <li><a href="#services" data-scroll>Услуги</a></li>
+                        <li><a href="#portfolio" data-scroll>Портфолио</a></li>
+                        <li><a href="#contact" data-scroll>Контакты</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h4>Соцсети</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2026 TechHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal" id="modal">
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <h2 id="modalTitle">Заголовок</h2>
+            <p id="modalBody">Содержание модального окна</p>
+            <button class="btn btn--primary" id="modalBtn">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ О УСПЕШНОЙ ОТПРАВКЕ -->
+    <div class="notification" id="notification">
+        <p id="notificationText"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
